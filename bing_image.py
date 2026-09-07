@@ -16,14 +16,17 @@ def get_bing_image():
     url = 'https://cn.bing.com'
 
     headers = {
-        'user-agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_4) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/106.0.0.0 Safari/537.36'
+        'user-agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36',
+        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
+        'Accept-Language': 'zh-CN,zh;q=0.8,en-US;q=0.5,en;q=0.3',
     }
 
     res = requests.get(url, headers=headers)
     res.encoding = res.apparent_encoding
 
-    ret = re.search("var _model =(\{.*?\});", res.text)
+    ret = re.search(r"var _model =(\{.*?\});", res.text)
     if not ret:
+        print(res.text)
         return
 
     data = json.loads(ret.group(1))
